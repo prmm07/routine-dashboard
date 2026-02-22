@@ -1,0 +1,184 @@
+/* Sub Tabs for Calendar History */
+.sub-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.sub-tab-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.sub-tab-btn.active {
+    background: var(--surface-elevated);
+    border-color: transparent;
+    color: var(--text-primary);
+}
+
+.sub-view {
+    display: none;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease;
+}
+
+.sub-view.active {
+    display: flex;
+}
+
+/* Calendar Component */
+.calendar-card {
+    padding: 20px 16px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.current-month-label {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.weekday {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.calendar-day-box {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: var(--surface-elevated);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-day-box:active {
+    transform: scale(0.95);
+}
+
+.calendar-day-box.empty {
+    background-color: transparent;
+    cursor: default;
+}
+
+.calendar-day-box.today {
+    border: 2px solid var(--pink);
+}
+
+/* Routine Calendar Heatmap Colors */
+.heatmap-very-low {
+    background-color: rgba(255, 79, 163, 0.1);
+}
+
+.heatmap-low {
+    background-color: rgba(255, 79, 163, 0.3);
+}
+
+.heatmap-medium {
+    background-color: rgba(255, 79, 163, 0.6);
+}
+
+.heatmap-high {
+    background-color: rgba(255, 79, 163, 0.85);
+    color: white;
+}
+
+.heatmap-perfect {
+    background-color: var(--pink);
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 79, 163, 0.5);
+}
+
+/* Finance Calendar Specifics */
+.finance-day-net {
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+.finance-positive {
+    color: #AEE26C;
+}
+
+/* Olive derivative */
+.finance-negative {
+    color: #FF8AA9;
+}
+
+/* Pink derivative */
+
+/* Day Details Bottom Sheet Modal */
+.modal-auto-height {
+    height: auto;
+    max-height: 85vh;
+}
+
+.day-details-container {
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-col h4 {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.detail-col p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.detail-value {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.detail-value.expense {
+    color: var(--pink);
+}
+
+.detail-value.income {
+    color: var(--olive);
+}

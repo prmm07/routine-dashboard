@@ -1,0 +1,720 @@
+/* Core CSS Variables - Setup for Dark Mode by default */
+:root {
+    /* Brand Colors */
+    --pink: #FF4FA3;
+    --purple: #7B2CBF;
+    --black: #0B0B0B;
+    --olive: #556B2F;
+
+    /* Dynamic Theme Variables (Dark Mode Defaults) */
+    --bg-color: #000000;
+    --surface-color: #1A1A1A;
+    --surface-elevated: #2A2A2A;
+    --surface-hover: rgba(255, 255, 255, 0.05);
+
+    /* Text Variables */
+    --text-primary: #FFFFFF;
+    --text-secondary: #999999;
+    --text-inverse: #000000;
+
+    /* Controls */
+    --input-bg: #2A2A2A;
+    --border-color: rgba(255, 255, 255, 0.1);
+
+    /* iOS Settings */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 32px;
+
+    /* Shadows */
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Light Theme Variables */
+body.light-theme {
+    /* Dynamic Theme Variables */
+    --bg-color: #F2F2F7;
+    /* iOS System Gray 6 */
+    --surface-color: #FFFFFF;
+    --surface-elevated: #E5E5EA;
+    /* iOS System Gray 5 */
+    --surface-hover: rgba(0, 0, 0, 0.04);
+
+    /* Text Variables */
+    --text-primary: #000000;
+    --text-secondary: #8E8E93;
+    --text-inverse: #FFFFFF;
+
+    /* Controls */
+    --input-bg: #F2F2F7;
+    --border-color: rgba(0, 0, 0, 0.1);
+
+    /* Shadows */
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Gradients */
+.gradient-1 {
+    background: linear-gradient(135deg, var(--black), var(--purple), var(--pink));
+}
+
+.gradient-2 {
+    background: linear-gradient(135deg, var(--olive), var(--purple), var(--pink));
+}
+
+.gradient-3 {
+    background: linear-gradient(135deg, var(--black), var(--purple), var(--pink), var(--olive));
+}
+
+.gradient-10 {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding-bottom: env(safe-area-inset-bottom, 20px);
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Layout */
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.greeting {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.profile-pic {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    box-shadow: 0 8px 16px rgba(255, 79, 163, 0.3);
+}
+
+.theme-toggle {
+    background: var(--surface-color);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--btn-shadow);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+/* View Tabs (Segmented Control) */
+.view-tabs {
+    display: flex;
+    background: var(--surface-elevated);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    background: var(--surface-color);
+    color: var(--text-primary);
+    box-shadow: var(--btn-shadow);
+}
+
+/* View Managing */
+.dashboard-view {
+    display: none;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeIn 0.4s ease;
+}
+
+.dashboard-view.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* iOS Curvy Cards */
+.card {
+    background-color: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Common UI Elements */
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: var(--text-primary);
+}
+
+.ios-btn {
+    width: 100%;
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ios-btn:active {
+    transform: scale(0.96);
+}
+
+.primary-btn {
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
+}
+
+.btn-light-override {
+    /* For gradient cards, force text and bg */
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    backdrop-filter: blur(10px);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    border: 2px dashed var(--border-color);
+    color: var(--text-primary);
+}
+
+/* Finance Card specific */
+.finance-summary {
+    color: white;
+    /* Forced white due to dark gradient backgrounds */
+}
+
+.balance-amount {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+}
+
+.finance-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat p {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.stat h3 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.income-icon,
+.expense-icon {
+    font-size: 24px;
+    padding: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.income-icon {
+    color: #AEE26C;
+}
+
+.expense-icon {
+    color: #FF8AA9;
+}
+
+/* Routine Tracker */
+.routine-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.progress-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.streak-badge {
+    background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 4px 16px rgba(255, 107, 107, 0.6);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+    }
+}
+
+.progress-bar-container {
+    height: 8px;
+    background-color: var(--surface-elevated);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.routine-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.routine-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--surface-elevated);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    gap: 16px;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.routine-item.completed {
+    opacity: 0.5;
+}
+
+.routine-item.completed .item-title {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.checkbox-container {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--text-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.checkbox-container.checked {
+    border-color: var(--pink);
+    background-color: var(--pink);
+}
+
+.checkbox-container i {
+    color: transparent;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.checkbox-container.checked i {
+    color: white;
+    /* Forced white for checkmark on pink bg */
+}
+
+.item-content {
+    flex: 1;
+}
+
+.item-time {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.item-title {
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+/* History Logs */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--surface-elevated);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.history-date {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.history-score {
+    font-weight: 700;
+    color: var(--pink);
+    background: var(--surface-color);
+    padding: 4px 12px;
+    border-radius: 12px;
+}
+
+/* Financial Chart */
+.chart-container {
+    height: 220px;
+    width: 100%;
+}
+
+/* Transactions */
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.trans-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.trans-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-elevated);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.trans-details h4 {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.trans-details p {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.trans-amount {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.trans-amount.expense {
+    color: var(--pink);
+}
+
+.trans-amount.income {
+    color: var(--olive);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 20px 0;
+    font-size: 14px;
+}
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: -16px;
+    margin-bottom: 24px;
+}
+
+.ios-modal {
+    background: var(--surface-color);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 32px 32px 0 0;
+    padding: 32px 24px env(safe-area-inset-bottom, 24px);
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1), background-color 0.4s ease;
+}
+
+.modal-large {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-overlay.active .ios-modal {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ios-form .form-group {
+    margin-bottom: 20px;
+}
+
+.ios-form label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.ios-form input[type="number"],
+.ios-form input[type="text"] {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    color: var(--text-primary);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.4s;
+}
+
+.ios-form input:focus {
+    border-color: var(--pink);
+}
+
+.toggle-group {
+    display: flex;
+    background: var(--surface-elevated);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+}
+
+.toggle-label {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 0 !important;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toggle-label.active {
+    background: var(--surface-color);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Edit Routine List */
+.edit-routine-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 20px;
+}
+
+.edit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface-elevated);
+    padding: 12px;
+    border-radius: var(--radius-md);
+}
+
+.edit-inputs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+    width: 100%;
+}
+
+.edit-input.time {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.delete-btn {
+    color: var(--pink);
+    font-size: 24px;
+}

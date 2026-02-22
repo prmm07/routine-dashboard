@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Daily Routine & Financial Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- JS Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calendar-styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Dashboard Header -->
+        <header class="header">
+            <div>
+                <p class="greeting" id="greeting-text">Good Morning,</p>
+                <h1 class="user-name">Beautiful</h1>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn theme-toggle" id="theme-toggle">
+                    <i class="ph ph-sun"></i>
+                </button>
+                <div class="profile-pic gradient-10">
+                    <i class="ph ph-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- View Segmented Control (Tabs) -->
+        <nav class="view-tabs">
+            <button class="tab-btn active" data-target="routine-view">Routine</button>
+            <button class="tab-btn" data-target="finance-view">Finance</button>
+            <button class="tab-btn" data-target="history-view">History</button>
+        </nav>
+
+        <!-- ROUTINE VIEW -->
+        <main class="dashboard-view active" id="routine-view">
+            <!-- Daily Routine Tracker -->
+            <section class="card routine-tracker">
+                <div class="card-header">
+                    <div style="display:flex; align-items:center; gap: 8px;">
+                        <h2>Daily Tracker</h2>
+                        <div class="streak-badge" id="streak-badge" style="display: none;">
+                            🔥 <span id="streak-count">0</span>
+                        </div>
+                    </div>
+                    <div class="routine-actions">
+                        <span class="progress-text"><span id="completed-count">0</span>/<span
+                                id="total-count">0</span></span>
+                        <button class="icon-btn" id="edit-routine-btn"><i class="ph ph-pencil-simple"></i></button>
+                    </div>
+                </div>
+                <!-- Progress bar -->
+                <div class="progress-bar-container">
+                    <div class="progress-bar gradient-10" id="routine-progress"></div>
+                </div>
+                <div class="routine-list" id="routine-list">
+                    <!-- Routine items injected here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- FINANCE VIEW -->
+        <main class="dashboard-view" id="finance-view">
+            <!-- Quick Financial Summary -->
+            <section class="card finance-summary gradient-1">
+                <div class="card-header">
+                    <h2>Total Balance</h2>
+                    <i class="ph ph-wallet"></i>
+                </div>
+                <h1 class="balance-amount">₹0</h1>
+                <div class="finance-stats">
+                    <div class="stat">
+                        <i class="ph ph-arrow-down-left income-icon"></i>
+                        <div>
+                            <p>Income</p>
+                            <h3 id="monthly-income">₹0</h3>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <i class="ph ph-arrow-up-right expense-icon"></i>
+                        <div>
+                            <p>Expense</p>
+                            <h3 id="monthly-expense">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <button class="ios-btn primary-btn btn-light-override" id="add-transaction-btn">
+                    <i class="ph ph-plus"></i> Add Transaction
+                </button>
+            </section>
+
+            <!-- Recent Transactions -->
+            <section class="card recent-transactions">
+                <div class="card-header">
+                    <h2>Recent Transactions</h2>
+                    <button class="icon-btn" id="view-all-trans-btn"><i class="ph ph-list"></i></button>
+                </div>
+                <div class="transaction-list" id="transaction-list">
+                    <!-- Transactions injected here -->
+                    <p class="empty-state">No transactions yet.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- HISTORY VIEW -->
+        <main class="dashboard-view" id="history-view">
+            <!-- Sub Tabs for History -->
+            <nav class="sub-tabs">
+                <button class="sub-tab-btn active" data-target="routine-history-tab">Routine</button>
+                <button class="sub-tab-btn" data-target="finance-history-tab">Finance</button>
+            </nav>
+
+            <!-- Routine History Tab -->
+            <div class="sub-view active" id="routine-history-tab">
+                <section class="card calendar-card">
+                    <div class="calendar-header">
+                        <button class="icon-btn prev-month-btn"><i class="ph ph-caret-left"></i></button>
+                        <h2 class="current-month-label">Month Year</h2>
+                        <button class="icon-btn next-month-btn"><i class="ph ph-caret-right"></i></button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                        <!-- Days injected via JS: #routine-calendar-days -->
+                        <div class="calendar-days" id="routine-calendar-days" style="display: contents;"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Finance History Tab -->
+            <div class="sub-view" id="finance-history-tab">
+                <section class="card calendar-card">
+                    <div class="calendar-header">
+                        <button class="icon-btn prev-month-btn"><i class="ph ph-caret-left"></i></button>
+                        <h2 class="current-month-label">Month Year</h2>
+                        <button class="icon-btn next-month-btn"><i class="ph ph-caret-right"></i></button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="weekday">Sun</div>
+                        <div class="weekday">Mon</div>
+                        <div class="weekday">Tue</div>
+                        <div class="weekday">Wed</div>
+                        <div class="weekday">Thu</div>
+                        <div class="weekday">Fri</div>
+                        <div class="weekday">Sat</div>
+                        <!-- Days injected via JS: #finance-calendar-days -->
+                        <div class="calendar-days" id="finance-calendar-days" style="display: contents;"></div>
+                    </div>
+                </section>
+
+                <section class="card finance-chart" style="margin-top: 24px;">
+                    <div class="card-header">
+                        <h2>Balance History</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Day Details Modal (Bottom Sheet for Calendar Tap) -->
+    <div class="modal-overlay" id="day-details-modal">
+        <div class="ios-modal modal-auto-height">
+            <div class="modal-header">
+                <h3 id="day-details-title">Date Details</h3>
+                <button class="icon-btn close-modal" data-modal="day-details-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <div id="day-details-content" class="day-details-container">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Transaction Modal -->
+    <div class="modal-overlay" id="transaction-modal">
+        <div class="ios-modal">
+            <div class="modal-header">
+                <h3>New Transaction</h3>
+                <button class="icon-btn close-modal" data-modal="transaction-modal"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="transaction-form" class="ios-form">
+                <div class="form-group toggle-group">
+                    <label class="toggle-label active" data-type="expense">Expense</label>
+                    <label class="toggle-label" data-type="income">Income</label>
+                    <input type="hidden" id="trans-type" value="expense">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="trans-amount" placeholder="₹0" required step="1">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="trans-desc" placeholder="e.g. Coffee" required>
+                </div>
+                <button type="submit" class="ios-btn primary-btn gradient-1">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Routine Modal -->
+    <div class="modal-overlay" id="edit-routine-modal">
+        <div class="ios-modal modal-large">
+            <div class="modal-header">
+                <h3>Edit Routine</h3>
+                <button class="icon-btn close-modal" data-modal="edit-routine-modal"><i
+                        class="ph ph-check"></i></button>
+            </div>
+            <p class="modal-subtitle">Add, remove, or modify your daily tasks.</p>
+
+            <div class="edit-routine-list" id="edit-routine-list">
+                <!-- Editable items injected here -->
+            </div>
+
+            <button class="ios-btn secondary-btn" id="add-routine-item-btn" style="margin-top: 16px;">
+                <i class="ph ph-plus"></i> Add New Task
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>
